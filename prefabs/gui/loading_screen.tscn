@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://cu33xynaskk4n"]
+
+[ext_resource type="Script" uid="uid://ddref6fmnhapt" path="res://scripts/gui/loading_screen.gd" id="1_epp15"]
+
+[sub_resource type="Animation" id="Animation_tefeu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.5]
+}
+
+[sub_resource type="Animation" id="Animation_tipki"]
+resource_name = "transition_hide"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.5]
+}
+
+[sub_resource type="Animation" id="Animation_tbgi4"]
+resource_name = "transition_show"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.5, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tefeu"]
+_data = {
+&"RESET": SubResource("Animation_tefeu"),
+&"transition_hide": SubResource("Animation_tipki"),
+&"transition_show": SubResource("Animation_tbgi4")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tipki"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jyhfs"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vhvq8"]
+viewport_path = NodePath("SubViewport")
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=331271855 node_paths=PackedStringArray("animation_player")]
+layer = 9999
+script = ExtResource("1_epp15")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2049812126]
+libraries/ = SubResource("AnimationLibrary_tefeu")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2073106971]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(1920, 1080)
+size_2d_override_stretch = true
+
+[node name="Control" type="Control" parent="SubViewport" unique_id=1209282236]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport/Control" unique_id=968490226]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.85544294, 0.9487513, 0.9851771, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewport/Control" unique_id=732320870]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 28.0
+offset_right = 1472.0
+offset_bottom = 861.0
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport/Control/VBoxContainer" unique_id=559994769]
+layout_mode = 2
+theme_override_constants/margin_top = -32
+theme_override_constants/margin_bottom = -192
+
+[node name="PanelContainer" type="PanelContainer" parent="SubViewport/Control/VBoxContainer/MarginContainer" unique_id=356381401]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_tipki")
+
+[node name="TextureRect" type="TextureRect" parent="SubViewport/Control/VBoxContainer/MarginContainer/PanelContainer" unique_id=1156032302]
+layout_mode = 2
+stretch_mode = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SubViewport/Control/VBoxContainer" unique_id=972870706]
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+text = "Loading..."
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1452142101]
+material = SubResource("ShaderMaterial_jyhfs")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ViewportTexture_vhvq8")
+stretch_mode = 6
