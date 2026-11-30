@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dvcjv38jk06u3"]
+
+[ext_resource type="Shader" uid="uid://ky0qqljje3cl" path="res://resources/avalanche.gdshader" id="1_6osgb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lo878"]
+shader = ExtResource("1_6osgb")
+shader_parameter/front = 0.4699999839065599
+shader_parameter/bow = 0.14
+shader_parameter/pixel_size = 2.0
+shader_parameter/flow_speed = 1.0
+shader_parameter/snow = Color(0.97, 0.99, 1, 1)
+shader_parameter/ice = Color(0.76, 0.88, 0.98, 1)
+shader_parameter/shadow = Color(0.46, 0.65, 0.84, 1)
+shader_parameter/show_specks = true
+
+[node name="Control" type="Control" unique_id=361288840]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1068614868]
+material = SubResource("ShaderMaterial_lo878")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
