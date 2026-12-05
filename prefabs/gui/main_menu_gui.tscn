@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://gr8g3qu8uysd"]
+
+[ext_resource type="Texture2D" uid="uid://m0vrftpqmtvi" path="res://assets/logo/endless-avalanche-sign-1152.png" id="1_4tujs"]
+[ext_resource type="Theme" uid="uid://c67trjra0vh6l" path="res://resources/main_theme.tres" id="1_o3w6a"]
+
+[node name="MainMenuGUI" type="Control" unique_id=2013092501]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_o3w6a")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1268460571]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="LogoTextureRect" type="TextureRect" parent="VBoxContainer" unique_id=358372498]
+custom_maximum_size = Vector2(720, -1)
+layout_mode = 2
+texture = ExtResource("1_4tujs")
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1351534858]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1435779524]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Play"
+
+[node name="OptionsButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=234991155]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Options"
+
+[node name="CreditsButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1571508233]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Credits"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1372360374]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Quit"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=245854485]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=924784249]
+layout_mode = 2
+text = "v0.0"
+fit_content = true
+autowrap_mode = 0
+metadata/_edit_use_anchors_ = true

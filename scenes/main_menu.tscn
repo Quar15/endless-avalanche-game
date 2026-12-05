@@ -1,3 +1,9 @@
 [gd_scene format=3 uid="uid://kcaroynjxsr2"]
 
-[node name="MainMenu" type="Node2D" unique_id=1200018495]
+[ext_resource type="PackedScene" uid="uid://gr8g3qu8uysd" path="res://prefabs/gui/main_menu_gui.tscn" id="1_l6cm7"]
+
+[node name="MainMenuWorld" type="Node2D" unique_id=1200018495]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=587671119]
+
+[node name="MainMenuGUI" parent="CanvasLayer" unique_id=2013092501 instance=ExtResource("1_l6cm7")]

@@ -1,20 +1,24 @@
 [gd_scene format=3 uid="uid://cu33xynaskk4n"]
 
 [ext_resource type="Script" uid="uid://ddref6fmnhapt" path="res://scripts/gui/loading_screen.gd" id="1_epp15"]
+[ext_resource type="Texture2D" uid="uid://m0vrftpqmtvi" path="res://assets/logo/endless-avalanche-sign-1152.png" id="2_c65v8"]
+[ext_resource type="Theme" uid="uid://c67trjra0vh6l" path="res://resources/main_theme.tres" id="2_p60mr"]
+[ext_resource type="Shader" uid="uid://ky0qqljje3cl" path="res://resources/avalanche.gdshader" id="4_p60mr"]
+[ext_resource type="Shader" uid="uid://dxy1x1ooa2j3g" path="res://resources/universal_transition_shader.gdshader" id="5_od70w"]
 
 [sub_resource type="Animation" id="Animation_tefeu"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("TextureRect:material:shader_parameter/progress")
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/front")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.5]
+"values": [-0.10000000335279999]
 }
 
 [sub_resource type="Animation" id="Animation_tipki"]
@@ -30,7 +34,19 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.5]
+"values": [2.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/front")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.25, -0.25]
 }
 
 [sub_resource type="Animation" id="Animation_tbgi4"]
@@ -46,7 +62,19 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [1.5, 0.0]
+"values": [0.0, 2.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:material:shader_parameter/front")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.10000000335279999, 1.25]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tefeu"]
@@ -58,7 +86,44 @@ _data = {
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tipki"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jyhfs"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mp4gh"]
+shader = ExtResource("4_p60mr")
+shader_parameter/front = -0.10000000335279999
+shader_parameter/bow = 0.14
+shader_parameter/pixel_size = 2.0
+shader_parameter/flow_speed = 1.0
+shader_parameter/snow = Color(1, 1, 1, 1)
+shader_parameter/ice = Color(0.72, 0.86, 0.96, 1)
+shader_parameter/shadow = Color(0.36, 0.56, 0.75, 1)
+shader_parameter/show_specks = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p60mr"]
+shader = ExtResource("5_od70w")
+shader_parameter/use_sprite_alpha = true
+shader_parameter/use_transition_texture = false
+shader_parameter/transition_type = 0
+shader_parameter/position = Vector2(0, 0)
+shader_parameter/invert = true
+shader_parameter/grid_size = Vector2(0, 1)
+shader_parameter/rotation_angle = 0.0
+shader_parameter/global_x_mirror = false
+shader_parameter/global_y_mirror = false
+shader_parameter/local_x_mirror = false
+shader_parameter/local_y_mirror = false
+shader_parameter/stagger = Vector2(0, 0)
+shader_parameter/cumulative_stagger_flip = false
+shader_parameter/cumulative_stagger = Vector2(0, 0)
+shader_parameter/stagger_frequency = Vector2i(2, 2)
+shader_parameter/flip_frequency = Vector2i(1, 1)
+shader_parameter/basic_feather = 0.0
+shader_parameter/use_mask_size = false
+shader_parameter/mask_size = Vector2(100, 100)
+shader_parameter/edges = 6
+shader_parameter/shape_feather = 0.1
+shader_parameter/sectors = 1
+shader_parameter/clock_feather = 0.0
+shader_parameter/progress = 0.0
+shader_parameter/progress_bias = Vector2(0, 0)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_vhvq8"]
 viewport_path = NodePath("SubViewport")
@@ -85,27 +150,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="ColorRect" type="ColorRect" parent="SubViewport/Control" unique_id=968490226]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.85544294, 0.9487513, 0.9851771, 1)
+theme = ExtResource("2_p60mr")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SubViewport/Control" unique_id=732320870]
-layout_mode = 0
-offset_left = 448.0
-offset_top = 28.0
-offset_right = 1472.0
-offset_bottom = 861.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -276.0
+offset_right = 576.0
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="SubViewport/Control/VBoxContainer" unique_id=559994769]
 layout_mode = 2
-theme_override_constants/margin_top = -32
-theme_override_constants/margin_bottom = -192
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 0
 
 [node name="PanelContainer" type="PanelContainer" parent="SubViewport/Control/VBoxContainer/MarginContainer" unique_id=356381401]
 layout_mode = 2
@@ -113,6 +177,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_tipki")
 
 [node name="TextureRect" type="TextureRect" parent="SubViewport/Control/VBoxContainer/MarginContainer/PanelContainer" unique_id=1156032302]
 layout_mode = 2
+texture = ExtResource("2_c65v8")
 stretch_mode = 3
 
 [node name="RichTextLabel" type="RichTextLabel" parent="SubViewport/Control/VBoxContainer" unique_id=972870706]
@@ -124,8 +189,16 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1437298568]
+material = SubResource("ShaderMaterial_mp4gh")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1452142101]
-material = SubResource("ShaderMaterial_jyhfs")
+material = SubResource("ShaderMaterial_p60mr")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
