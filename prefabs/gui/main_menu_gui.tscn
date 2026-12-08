@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://m0vrftpqmtvi" path="res://assets/logo/endless-avalanche-sign-1152.png" id="1_4tujs"]
 [ext_resource type="Theme" uid="uid://c67trjra0vh6l" path="res://resources/main_theme.tres" id="1_o3w6a"]
+[ext_resource type="Script" uid="uid://clf1ltuyxbhyh" path="res://scripts/gui/main_menu_gui.gd" id="2_mmgui"]
+[ext_resource type="Script" uid="uid://d2l1ckumwk4qm" path="res://scripts/gui/animated_button.gd" id="3_anbtn"]
 
-[node name="MainMenuGUI" type="Control" unique_id=2013092501]
+[node name="MainMenuGUI" type="Control" unique_id=2013092501 node_paths=PackedStringArray("play_button", "options_button", "credits_button", "quit_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +13,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_o3w6a")
+script = ExtResource("2_mmgui")
+play_button = NodePath("VBoxContainer/VBoxContainer/PlayButton")
+options_button = NodePath("VBoxContainer/VBoxContainer/OptionsButton")
+credits_button = NodePath("VBoxContainer/VBoxContainer/CreditsButton")
+quit_button = NodePath("VBoxContainer/VBoxContainer/QuitButton")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1268460571]
 layout_mode = 1
@@ -44,21 +51,25 @@ alignment = 1
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Play"
+script = ExtResource("3_anbtn")
 
 [node name="OptionsButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=234991155]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Options"
+script = ExtResource("3_anbtn")
 
 [node name="CreditsButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1571508233]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Credits"
+script = ExtResource("3_anbtn")
 
 [node name="QuitButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1372360374]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Quit"
+script = ExtResource("3_anbtn")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=245854485]
 layout_mode = 1
@@ -76,7 +87,7 @@ theme_override_constants/margin_bottom = 32
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=924784249]
 layout_mode = 2
-text = "v0.0"
+text = "v0.1"
 fit_content = true
 autowrap_mode = 0
 metadata/_edit_use_anchors_ = true

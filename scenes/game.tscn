@@ -1,3 +1,11 @@
-[gd_scene format=3 uid="uid://cbf1p5u0dmc73"]
+[gd_scene load_steps=3 format=3 uid="uid://cbf1p5u0dmc73"]
 
-[node name="Game" type="Node2D" unique_id=1069624775]
+[ext_resource type="Script" uid="uid://bhbkbrjhwuucf" path="res://scripts/scenes/game.gd" id="1_game"]
+[ext_resource type="Script" uid="uid://dt86lwr6e628g" path="res://scripts/scenes/terrain_warm_up.gd" id="2_warm"]
+
+[node name="Game" type="Node2D" unique_id=1069624775 node_paths=PackedStringArray("warm_up")]
+script = ExtResource("1_game")
+warm_up = NodePath("WarmUp")
+
+[node name="WarmUp" type="Node" parent="." unique_id=1069624776]
+script = ExtResource("2_warm")

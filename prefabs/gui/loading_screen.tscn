@@ -128,10 +128,11 @@ shader_parameter/progress_bias = Vector2(0, 0)
 [sub_resource type="ViewportTexture" id="ViewportTexture_vhvq8"]
 viewport_path = NodePath("SubViewport")
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=331271855 node_paths=PackedStringArray("animation_player")]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=331271855 node_paths=PackedStringArray("animation_player", "sub_viewport")]
 layer = 9999
 script = ExtResource("1_epp15")
 animation_player = NodePath("AnimationPlayer")
+sub_viewport = NodePath("SubViewport")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2049812126]
 libraries/ = SubResource("AnimationLibrary_tefeu")

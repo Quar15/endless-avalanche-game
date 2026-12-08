@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Endless Avalanche"
 config/version="v0.1"
+run/main_scene="uid://kcaroynjxsr2"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.023437858, 0.12553598, 0.30971238, 1)
 boot_splash/image="uid://c20gwgpbfabgj"
