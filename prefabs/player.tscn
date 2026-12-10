@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b7y4xqvnplyr1"]
+
+[ext_resource type="Script" uid="uid://csu3l8l64ln4b" path="res://scripts/gameplay/player.gd" id="1_playr"]
+[ext_resource type="Texture2D" uid="uid://cj1pe5mlvt6w6" path="res://assets/kenney/tiny_ski/tiles/tile_0070.png" id="2_skier"]
+
+[node name="Player" type="Node2D" unique_id=1769240001 node_paths=PackedStringArray("sprite")]
+z_index = 10
+script = ExtResource("1_playr")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1769240002]
+texture = ExtResource("2_skier")

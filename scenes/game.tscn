@@ -1,11 +1,45 @@
-[gd_scene load_steps=3 format=3 uid="uid://cbf1p5u0dmc73"]
+[gd_scene load_steps=7 format=3 uid="uid://cbf1p5u0dmc73"]
 
 [ext_resource type="Script" uid="uid://bhbkbrjhwuucf" path="res://scripts/scenes/game.gd" id="1_game"]
-[ext_resource type="Script" uid="uid://dt86lwr6e628g" path="res://scripts/scenes/terrain_warm_up.gd" id="2_warm"]
+[ext_resource type="Script" uid="uid://c2qthgmuaiawp" path="res://scripts/scenes/trail_warm_up.gd" id="2_warm"]
+[ext_resource type="Script" uid="uid://clacl2ynoj6bt" path="res://scripts/gameplay/trail_generator.gd" id="3_trail"]
+[ext_resource type="PackedScene" uid="uid://b7y4xqvnplyr1" path="res://prefabs/player.tscn" id="4_playr"]
+[ext_resource type="Script" uid="uid://cx4hv4bosjan2" path="res://scripts/gameplay/camera_rig.gd" id="5_camra"]
+[ext_resource type="PackedScene" uid="uid://cykdi1i6pclsi" path="res://prefabs/trail/trail_segment_straight.tscn" id="6_straight"]
+[ext_resource type="PackedScene" uid="uid://bmthjqgwet8px" path="res://prefabs/trail/trail_segment_narrow.tscn" id="7_narrow"]
 
-[node name="Game" type="Node2D" unique_id=1069624775 node_paths=PackedStringArray("warm_up")]
+[node name="Game" type="Node2D" unique_id=1069624775 node_paths=PackedStringArray("warm_up", "player")]
 script = ExtResource("1_game")
 warm_up = NodePath("WarmUp")
+player = NodePath("Player")
 
-[node name="WarmUp" type="Node" parent="." unique_id=1069624776]
+[node name="WarmUp" type="Node" parent="." unique_id=1069624776 node_paths=PackedStringArray("trail", "player", "camera")]
 script = ExtResource("2_warm")
+trail = NodePath("../Trail")
+player = NodePath("../Player")
+camera = NodePath("../Camera")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1069624777]
+layer = -100
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1069624778]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.8117647, 0.90588236, 0.96862745, 1)
+
+[node name="Player" parent="." instance=ExtResource("4_playr")]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1069624783 node_paths=PackedStringArray("target")]
+zoom = Vector2(9, 9)
+script = ExtResource("5_camra")
+target = NodePath("../Player")
+
+[node name="Trail" type="Node2D" parent="." unique_id=1069624779 node_paths=PackedStringArray("camera", "player")]
+script = ExtResource("3_trail")
+segment_scenes = Array[PackedScene]([ExtResource("6_straight"), ExtResource("7_narrow")])
+camera = NodePath("../Camera")
+player = NodePath("../Player")
